@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+{% block main %}
+<h1>Settings</h1>
+<form class="card" method="post">
+  <fieldset><legend>AI to use</legend>
+    <label class="choice"><input type="radio" name="engine" value="" {% if not chosen %}checked{% endif %}> Whichever is signed in</label>
+    {% for e in engines %}<label class="choice"><input type="radio" name="engine" value="{{ e.name }}" {% if chosen == e.name %}checked{% endif %} {% if not e.signed_in %}disabled{% endif %}> {{ e.label }}{% if not e.signed_in %} ({{ "not signed in" if e.installed else "not installed" }}){% endif %}</label>{% endfor %}
+    <label class="choice"><input type="radio" name="engine" value="none" {% if chosen == "none" %}checked{% endif %}> None, basic matching only</label>
+  </fieldset>
+  <label for="model">Model (optional)</label><input id="model" name="model" value="{{ model }}" placeholder="Your usual one">
+  <fieldset><legend>Sending applications</legend>
+    <label class="choice"><input type="checkbox" name="auto" value="1" {% if auto.on %}checked{% endif %}> Allow automatic sending</label>
+    <p class="hint">Off means you review every answer first. On adds an Apply automatically button to your results. It still stops for sign-ins, human checks and any question it can't answer truthfully.</p>
+    <label for="limit">Most to send automatically in a day</label><input id="limit" name="limit" type="number" min="1" max="50" class="short" value="{{ auto.limit }}">
+  </fieldset>
+  <button>Save</button>
+</form>
+<section class="card"><h2>Delete all my data</h2>
+<p>Deletes your resume, answers, results, application history and the app browser's saved sign-ins, all kept in {{ folder }}.</p>
+<form method="post" action="/wipe"><button class="danger" data-confirm="Delete everything? This can't be undone, and the app will forget where you've applied.">Delete all my data</button></form></section>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Your details{% endblock %}
+{% block main %}
+<h1>Check your details</h1>
+<p class="lead">This is what we read from your resume. Fix anything that's wrong, because it's used to fill in applications.</p>
+<form class="card" method="post">
+  <div class="grid">
+  {% for key, name in [("name", "Full name"), ("email", "Email"), ("phone", "Phone"), ("location", "Where you live"), ("linkedin", "LinkedIn"), ("github", "GitHub"), ("website", "Website or portfolio"), ("education", "Education")] %}
+    <div><label for="{{ key }}">{{ name }}</label><input id="{{ key }}" name="{{ key }}" value="{{ p[key] or '' }}"></div>
+  {% endfor %}
+  </div>
+  <label for="skills">Skills, separated by commas</label>
+  <textarea id="skills" name="skills" rows="3">{{ p.skills | join(", ") }}</textarea>
+  <fieldset>
+    <legend>Are you a student now?</legend>
+    <label class="choice"><input type="radio" name="is_student" value="yes" required {% if p.is_student %}checked{% endif %}> Yes</label>
+    <label class="choice"><input type="radio" name="is_student" value="no" {% if p.is_student is false %}checked{% endif %}> No</label>
+  </fieldset>
+  <label for="graduation_year">Graduation year</label>
+  {% if p.graduation_year and p.graduation_is_guess %}<p class="hint">This year is our guess. Please check it, because many postings depend on it.</p>{% endif %}
+  <input id="graduation_year" name="graduation_year" type="number" min="1950" max="2050" class="short" value="{{ p.graduation_year or '' }}">
+  <p><button>These are right</button></p>
+</form>
+{% endblock %}

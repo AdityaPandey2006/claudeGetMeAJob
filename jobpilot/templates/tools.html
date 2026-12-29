@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Tools{% endblock %}
+{% block main %}
+<h1>Related tools</h1>
+<p class="lead">You don't need any of these. They're {{ rows | length }} other job search projects you can download from their own source.</p>
+<p>Free disk space: {{ "%.1f" | format(free) }} GB. Downloading runs nothing inside a project. All of them together take about {{ "%.0f" | format(total) }} GB once you've also done each project's own setup.</p>
+<form method="post"><input type="hidden" name="name" value="*"><button class="plain" name="action" value="install" data-confirm="Download every project? They can take about {{ '%.0f' | format(total) }} GB after setup, and you have {{ '%.1f' | format(free) }} GB free.">Download everything</button></form>
+<div class="scroll"><table><thead><tr><th>Project</th><th>Size after setup</th><th>Licence</th><th></th></tr></thead><tbody>
+{% for r in rows %}<tr>
+<td><a href="{{ r.url }}" target="_blank" rel="noopener noreferrer"><strong>{{ r.name }}</strong></a><p>{{ r.purpose }}</p>
+{% if r.heavy %}<p class="hint">A full app that needs its own setup. We haven't tested it, so follow its guide.</p>{% endif %}
+<details><summary>What downloading runs</summary><pre>{{ commands[r.name] | join("\n") }}</pre></details></td>
+<td class="nowrap">{{ r.size_installed_mb }} MB</td><td>{{ r.licence }}</td>
+<td><form method="post"><input type="hidden" name="name" value="{{ r.name }}">
+{% if r.installed %}{% if r.tier == "skills" and not r.skills %}<button class="small" name="action" value="skills">Add to Claude Code</button>{% endif %}
+<button class="plain small" name="action" value="remove">Remove</button>
+{% else %}<button class="plain small" name="action" value="install">Download</button>{% endif %}</form></td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

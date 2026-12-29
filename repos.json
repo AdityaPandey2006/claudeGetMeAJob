@@ -1,0 +1,137 @@
+[
+  {
+    "name": "career-ops",
+    "url": "https://github.com/career-ops-hq/career-ops",
+    "commit": "5570847d9199c67d0a92a4885189b4a288b4b348",
+    "licence": "MIT (name is trademarked)",
+    "tier": "optional",
+    "size_installed_mb": 962,
+    "purpose": "Scores jobs, tracks applications, scans company job boards. Has provider code worth studying."
+  },
+  {
+    "name": "ai-job-search",
+    "url": "https://github.com/ai-job-search-dev/ai-job-search",
+    "commit": "d738458fb99f27ee46b545b6e24d1ce79b6cf59d",
+    "licence": "MIT",
+    "tier": "optional",
+    "size_installed_mb": 25,
+    "purpose": "CV tailoring workflow. posting_guard.py detects hidden prompt injection in job posts."
+  },
+  {
+    "name": "reactive-resume",
+    "url": "https://github.com/reactive-resume/reactive-resume",
+    "commit": "d7c902319476e79859281678d5dfef2f4325ede7",
+    "licence": "MIT",
+    "tier": "optional-heavy",
+    "size_installed_mb": 2418,
+    "purpose": "Resume builder web app. Node 26, PostgreSQL, Redis, S3 storage."
+  },
+  {
+    "name": "Resume-Matcher",
+    "url": "https://github.com/srbhr/Resume-Matcher",
+    "commit": "b88adf3237e597e698c256551a722a34cc00e77d",
+    "licence": "Apache-2.0",
+    "tier": "optional-heavy",
+    "size_installed_mb": 1435,
+    "purpose": "Resume to job matching web app. Python 3.14, Node 26."
+  },
+  {
+    "name": "dossier",
+    "url": "https://github.com/AienTech/dossier",
+    "commit": "4810ce947a132941817d8b5eedad8906f440cb2f",
+    "licence": "AGPL-3.0",
+    "tier": "optional-heavy",
+    "size_installed_mb": 1107,
+    "purpose": "Resume and cover letter web app. Run separately; do not copy its code into an MIT project."
+  },
+  {
+    "name": "JobSpy",
+    "url": "https://github.com/speedyapply/JobSpy",
+    "commit": "fd9ecc0f1658d8778984b1adc01069be57b7c63a",
+    "licence": "MIT",
+    "tier": "core",
+    "size_installed_mb": 174,
+    "purpose": "Python library that searches Indeed, Naukri, LinkedIn and others."
+  },
+  {
+    "name": "job-ops",
+    "url": "https://github.com/DaKheera47/job-ops",
+    "commit": "c28135328ddcac31cafffbc614f8b8725610abd5",
+    "licence": "Commons Clause (not open source; cannot be sold)",
+    "tier": "optional-heavy",
+    "size_installed_mb": 1304,
+    "purpose": "Application dashboard. Do not copy its code."
+  },
+  {
+    "name": "freehire",
+    "url": "https://github.com/strelov1/freehire",
+    "commit": "dab6c6fb2e0191107ca01cf457c9e642604697a8",
+    "licence": "MIT",
+    "tier": "core-api",
+    "size_installed_mb": 328,
+    "purpose": "Use the public API at freehire.me. Cloning the server is optional and heavy."
+  },
+  {
+    "name": "ResumeSkills",
+    "url": "https://github.com/Paramchoudhary/ResumeSkills",
+    "commit": "74ae19e7c62b0516d1c298328e5544976c12da5d",
+    "licence": "MIT",
+    "tier": "skills",
+    "size_installed_mb": 1,
+    "purpose": "22 resume and interview skills."
+  },
+  {
+    "name": "interview-coach-skill",
+    "url": "https://github.com/noamseg/interview-coach-skill",
+    "commit": "634a8dd8689e0420c21e5f0c8ae3cfa9e1a7ab7e",
+    "licence": "MIT",
+    "tier": "skills",
+    "size_installed_mb": 2,
+    "purpose": "Interview practice."
+  },
+  {
+    "name": "resume-tailoring-skill",
+    "url": "https://github.com/varunr89/resume-tailoring-skill",
+    "commit": "9a4a0f20f5983d1b533627b8c5191acd1ca0cd89",
+    "licence": "MIT",
+    "tier": "skills",
+    "size_installed_mb": 1,
+    "purpose": "Tailors a resume to one job."
+  },
+  {
+    "name": "proficiently-claude-skills",
+    "url": "https://github.com/proficientlyjobs/proficiently-claude-skills",
+    "commit": "9bc1f6fd7af532fe0cd4a1843e06ab2b474d0d53",
+    "licence": "README and plugin.json say MIT; no LICENSE file",
+    "tier": "skills",
+    "size_installed_mb": 1,
+    "purpose": "Job search and form-filling skills. Needs Claude in Chrome."
+  },
+  {
+    "name": "JobFinderOS",
+    "url": "https://github.com/matthewprice/JobFinderOS",
+    "commit": "23d5b031e6bdcdecfac39fc992a9544a7f12371a",
+    "licence": "MIT",
+    "tier": "optional",
+    "size_installed_mb": 5,
+    "purpose": "Scheduled job scouting workflow."
+  },
+  {
+    "name": "job-hunt-kit-template",
+    "url": "https://github.com/jpita/job-hunt-kit-template",
+    "commit": "a50b2ceea0b91bc933db4067f74d78af1cfedae2",
+    "licence": "MIT",
+    "tier": "skills",
+    "size_installed_mb": 41,
+    "purpose": "job-fit skill: apply or skip verdicts."
+  },
+  {
+    "name": "job-search-skill",
+    "url": "https://github.com/pedrambuilds/job-search-skill",
+    "commit": "58348ed4adfe4c21bb26729ca7f8d044d826886c",
+    "licence": "MIT",
+    "tier": "skills",
+    "size_installed_mb": 1,
+    "purpose": "15 job search skills."
+  }
+]

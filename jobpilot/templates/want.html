@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}What you want{% endblock %}
+{% block main %}
+<h1>What are you looking for?</h1>
+{% if error %}<p class="notice bad" role="alert">{{ error }}</p>{% endif %}
+<form class="card" method="post">
+  <fieldset>
+    <legend>Looking for</legend>
+    <label class="choice"><input type="checkbox" name="kinds" value="internship" {% if "internship" in w.kinds %}checked{% endif %}> Internships</label>
+    <label class="choice"><input type="checkbox" name="kinds" value="job" {% if "job" in w.kinds %}checked{% endif %}> Jobs</label>
+  </fieldset>
+  <label for="roles">Job titles to search for, separated by commas</label>
+  <input id="roles" name="roles" required value="{{ w.roles | join(', ') }}" placeholder="software engineer, web developer">
+  <p class="hint">Leave out words like intern or senior. More titles find more postings.</p>
+  <fieldset>
+    <legend>Where you'd work</legend>
+    {% for v, name in [("remote", "Remote"), ("onsite", "On-site or hybrid"), ("either", "Either")] %}
+    <label class="choice"><input type="radio" name="mode" value="{{ v }}" {% if w.mode == v %}checked{% endif %}> {{ name }}</label>
+    {% endfor %}
+  </fieldset>
+  <div class="grid">
+    <div><label for="country">Country</label><select id="country" name="country"><option value="">Anywhere</option>
+      {% for code, name in countries | dictsort(by="value") %}<option value="{{ code }}" {% if w.country == code %}selected{% endif %}>{{ {"usa": "United States", "uk": "United Kingdom"}.get(name, name | title) }}</option>{% endfor %}</select>
+      <p class="hint">Indeed is only searched if you choose a country.</p></div>
+    <div><label for="city">City (optional)</label><input id="city" name="city" value="{{ w.city }}"></div>
+    <div><label for="count">How many</label><input id="count" name="count" type="number" min="1" max="100" value="{{ w.count }}"></div>
+  </div>
+  <fieldset>
+    <legend>Dates you're not available (optional)</legend>
+    {% for i in range(2) %}{% set r = w.unavailable[i] if w.unavailable | length > i else ["", ""] %}
+    <div class="row"><label>From <input type="date" name="from" value="{{ r[0] }}"></label><label>To <input type="date" name="to" value="{{ r[1] }}"></label></div>
+    {% endfor %}
+    <p class="hint">Internships that clash with these are left out.</p>
+  </fieldset>
+  <fieldset>
+    <legend>Minimum pay (optional)</legend>
+    <div class="row">
+      <label>Amount <input type="number" name="min_pay" min="0" step="any" value="{{ w.min_pay or '' }}"></label>
+      <label>Currency <input name="min_pay_currency" maxlength="3" placeholder="INR" class="short" value="{{ w.min_pay_currency }}"></label>
+      <label>Per <select name="min_pay_period">{% for p in ["hour", "week", "month", "year"] %}<option {% if w.min_pay_period == p %}selected{% endif %}>{{ p }}</option>{% endfor %}</select></label>
+    </div>
+    <p class="hint">Postings that don't list pay are still shown, with a warning.</p>
+  </fieldset>
+  <label for="avoid">Companies to avoid (optional), separated by commas</label>
+  <input id="avoid" name="avoid" value="{{ w.avoid | join(', ') }}">
+  <label class="choice"><input type="checkbox" name="linkedin" value="1" {% if w.linkedin %}checked{% endif %}> Also search LinkedIn. It often blocks searches after a few tries.</label>
+  <fieldset>
+    <legend>Then</legend>
+    <label class="choice"><input type="radio" name="goal" value="list" {% if w.goal != "apply" %}checked{% endif %}> List them for me</label>
+    <label class="choice"><input type="radio" name="goal" value="apply" {% if w.goal == "apply" %}checked{% endif %}> Help me apply. You review each one first, unless you change that in Settings.</label>
+  </fieldset>
+  <button>Start searching</button>
+</form>
+{% endblock %}

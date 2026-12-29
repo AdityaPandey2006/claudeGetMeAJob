@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}JobPilot{% endblock %}</title>
+<link rel="icon" href="/static/icon.svg">
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="/">JobPilot</a>
+  <nav>
+    {% for url, name, show in [("/", "Resume", true), ("/want", "Search", confirmed), ("/results", "Results", has_results), ("/applications", "Applications", has_results), ("/answers", "Saved answers", has_resume), ("/tools", "Tools", true), ("/settings", "Settings", true)] %}
+    {% if show %}<a href="{{ url }}" {% if path == url %}aria-current="page"{% endif %}>{{ name }}</a>{% endif %}
+    {% endfor %}
+  </nav>
+</header>
+<main>
+{% if task.running and path != "/progress" %}<p class="notice">Working in the background. <a href="/progress">See progress</a></p>{% endif %}
+{% if message %}<p class="notice" role="status">{{ message }}</p>{% endif %}
+{% block main %}{% endblock %}
+</main>
+</body>
+</html>

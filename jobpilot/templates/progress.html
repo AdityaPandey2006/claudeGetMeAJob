@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Progress{% endblock %}
+{% block main %}
+<h1 id="heading">{{ {"find": "Finding jobs", "apply": "Applying", "tools": "Updating tools"}.get(task.kind, "Progress") }}</h1>
+<ol id="lines" class="progress" aria-live="polite">{% for l in task.lines %}<li>{{ l }}</li>{% endfor %}</ol>
+<form method="post" action="/stop" id="stop" {% if not task.running %}hidden{% endif %}><button class="plain">Stop</button></form>
+<p id="next" hidden><a class="button" href="/">Continue</a></p>
+{% endblock %}

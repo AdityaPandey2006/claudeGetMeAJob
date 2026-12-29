@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Saved answers{% endblock %}
+{% block main %}
+<h1>Saved answers</h1>
+<p class="lead">When a form asks something your resume doesn't cover, your answer is kept here and reused.</p>
+{% if rows %}<div class="scroll"><table><tbody>{% for q, a in rows.items() %}<tr><td>{{ q }}</td><td>{{ a }}</td><td><form method="post"><button class="plain small" name="delete" value="{{ q }}">Delete</button></form></td></tr>{% endfor %}</tbody></table></div>{% endif %}
+<form class="card" method="post">
+  <label for="question">Question</label><input id="question" name="question" placeholder="What is your notice period?" required>
+  <label for="answer">Your answer</label><textarea id="answer" name="answer" rows="2" required></textarea>
+  <p><button>Save</button></p>
+</form>
+{% endblock %}

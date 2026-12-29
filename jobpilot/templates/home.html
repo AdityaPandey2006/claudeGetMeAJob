@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>Find jobs that fit your resume</h1>
+<p class="lead">Upload your resume, say what you want, and get a ranked list. You can also get help applying.</p>
+<form class="card" method="post" action="/resume" enctype="multipart/form-data" data-busy="Reading your resume. This can take half a minute.">
+  <label for="resume">{{ "Replace your resume" if resume else "Your resume" }}</label>
+  {% if resume %}<p class="hint">Using {{ resume.file }}. <a href="/details">Check your details</a></p>{% endif %}
+  <input id="resume" type="file" name="resume" accept=".pdf,.docx" required>
+  <p class="hint">PDF or Word (.docx), up to 5 MB.</p>
+  <button>Read my resume</button>
+</form>
+<h2>Your AI</h2>
+{% if engine %}<p>Using your own {{ engine }} sign-in.</p>
+{% else %}<p><strong>Basic matching, no AI.</strong> You can still get a simple list. To get proper scoring and help applying, set up one of these and restart the app:</p>
+<ul>{% for e in engines %}<li>{{ e.label }}: {{ "installed, but not signed in" if e.installed else "not installed" }}. {{ e.help }}</li>{% endfor %}</ul>{% endif %}
+{% if warning %}<p class="notice">{{ warning }}</p>{% endif %}
+<h2>Where your data goes</h2>
+<p>Your resume and the job postings are sent to {{ engine or "Claude or Codex, if you use one" }} so they can be compared. Applications go to the employers you approve. Everything else stays on this computer, and nothing goes to the people who made this app.</p>
+{% endblock %}

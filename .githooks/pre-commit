@@ -1,0 +1,4 @@
+#!/bin/sh
+# Refuses commits that contain personal data.
+PY=$(command -v python3 || command -v python) || { echo "Python is needed to check for personal data."; exit 1; }
+exec "$PY" "$(git rev-parse --show-toplevel)/scripts/check_private.py" --staged

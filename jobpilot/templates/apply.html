@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Apply{% endblock %}
+{% block main %}
+<h1>{{ job.title }}</h1>
+<p class="lead">{{ job.company or "Company not named" }}. <a href="{{ job.url | weblink }}" target="_blank" rel="noopener noreferrer">Read the posting</a></p>
+{% for w in job.warnings %}<p class="notice bad">{{ w }}</p>{% endfor %}
+{% for c in job.checks %}<p class="notice">{{ c }}</p>{% endfor %}
+{% set locked = done and done.status in blocking %}
+{% if done %}
+<section class="card"><h2>{{ done.status }}</h2><p>{{ done.detail }}</p>
+{% if locked %}<form method="post" action="/apply/{{ job.key }}/status"><button class="plain" name="status" value="clear" data-confirm="Only do this if you're sure it never arrived. Applying twice looks bad to employers. Continue?">It didn't go through, let me try again</button></form>{% endif %}</section>
+{% endif %}
+{% if not locked %}
+<section class="card">
+<h2>{{ labels[(form or plan).type] }}</h2>
+<p>{{ (form or plan).why }}</p>
+{% if plan.type not in ("manual", "email") or (plan.type == "email" and plan.link != job.url) %}
+<div class="actions">
+  <form method="post" action="/apply/{{ job.key }}/open" data-busy="Opening the page in a separate browser window."><button {% if form %}class="plain"{% endif %}>{{ "Open the page again" if form else "Open the application page" }}</button></form>
+  {% if form %}<form method="post" action="/apply/{{ job.key }}/read" data-busy="Reading the form and working out answers."><button {% if form.fields %}class="plain"{% endif %}>Read the form</button></form>{% endif %}
+</div>
+{% elif plan.type == "manual" %}<p><a class="button" href="{{ job.url | weblink }}" target="_blank" rel="noopener noreferrer">Open the posting</a></p>{% endif %}
+
+{% if form and form.fields %}
+<form method="post" action="/apply/{{ job.key }}/form" data-busy="Filling in the form and checking it.">
+  {% for f in form.fields %}
+  <div class="field {% if f.needs_you %}ask{% endif %}">
+    <label for="{{ f.id }}">{{ f.label or "Unnamed question" }}{% if f.required %} (required){% endif %}</label>
+    {% if f.hint %}<p class="hint">{{ f.hint }}</p>{% endif %}
+    {% if f.kind == "file" %}<p>{{ f.answer.replace("\\", "/").split("/")[-1] if f.answer else "No file" }}</p>
+    {% elif f.kind == "multi" %}{% for o in f.options %}<label class="choice"><input type="checkbox" name="{{ f.id }}" value="{{ o }}" {% if f.answer and o in f.answer %}checked{% endif %}> {{ o }}</label>{% endfor %}
+    {% elif f.options %}<select id="{{ f.id }}" name="{{ f.id }}"><option value="">Leave blank</option>{% for o in f.options %}<option {% if o == f.answer %}selected{% endif %}>{{ o }}</option>{% endfor %}</select>
+    {% elif f.kind == "textarea" %}<textarea id="{{ f.id }}" name="{{ f.id }}" rows="5">{{ f.answer or "" }}</textarea>
+    {% else %}<input id="{{ f.id }}" name="{{ f.id }}" type="{{ f.kind if f.kind in ("date", "number") else "text" }}" value="{{ f.answer or '' }}">{% endif %}
+    {% if f.answer and f.source %}<p class="hint">{{ f.source }}.</p>{% endif %}
+  </div>
+  {% endfor %}
+  <div class="actions">
+    <button class="{{ 'plain' if form.can_submit }}">Fill in only</button>
+    {% if form.can_submit %}<button name="send" value="1" data-confirm="Send this application to {{ job.company or 'the employer' }}?">Fill in and send</button>{% endif %}
+  </div>
+</form>
+{% if not form.can_submit %}<form method="post" action="/apply/{{ job.key }}/pressed"><button class="plain">I pressed Submit. Check that it worked</button></form>{% endif %}
+{% endif %}
+</section>
+
+<section class="card">
+<h2>{{ "Email" if plan.email else "Cover note" }}</h2>
+{% if note %}
+  {% if note.warning %}<p class="notice">{{ note.warning }}</p>{% endif %}
+  <form method="post" action="/apply/{{ job.key }}/draft">
+    {% if plan.email %}<p>To {{ plan.email }}</p>{% endif %}
+    <label for="subject">Subject</label><input id="subject" name="subject" value="{{ note.subject }}">
+    <label for="note">Message</label><textarea id="note" name="note" rows="10">{{ note.note }}</textarea>
+    <div class="actions">
+      {% if plan.email %}<button>Download the email draft</button>{% endif %}
+      <button class="plain" name="save_only" value="1">Save changes</button>
+      <button class="plain" type="button" data-copy="note">Copy message</button>
+    </div>
+  </form>
+  {% if plan.email %}<p class="hint">Open the downloaded file in your email app, check it, and send it yourself. Your resume is attached.</p>{% endif %}
+{% else %}
+  <form method="post" action="/apply/{{ job.key }}/note" data-busy="Writing a note from your resume."><button class="plain">Write one for me</button></form>
+{% endif %}
+</section>
+<section class="card"><h2>Applied yourself?</h2>
+<form method="post" action="/apply/{{ job.key }}/status" class="actions"><button class="plain" name="status" value="Submitted">I submitted it</button><button class="plain" name="status" value="Sent">I sent the email</button></form></section>
+{% endif %}
+{% endblock %}

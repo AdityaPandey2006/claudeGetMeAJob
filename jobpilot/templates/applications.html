@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Applications{% endblock %}
+{% block main %}
+<h1>Applications</h1>
+{% if rows %}
+<p class="lead">"Submitted" means the site confirmed it or you told us. "Sent" doesn't mean delivered, so watch for emails that bounce.</p>
+<div class="scroll"><table><thead><tr><th>Date</th><th>Job</th><th>Status</th><th>Details</th></tr></thead><tbody>
+{% for a in rows %}<tr><td class="nowrap">{{ a.at[:10] }}</td><td><a href="/apply/{{ a.job_key }}">{{ a.title }}</a><br>{{ a.company }}</td><td class="nowrap">{{ a.status }}</td><td>{{ a.detail }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}<p>Nothing yet. Choose Apply on a job in your <a href="/results">results</a>.</p>{% endif %}
+{% endblock %}

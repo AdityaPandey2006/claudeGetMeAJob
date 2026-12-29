@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Results{% endblock %}
+{% block main %}
+<h1>{{ r.jobs | length }} {{ "match" if r.jobs | length == 1 else "matches" }}</h1>
+<p class="lead">{{ r.message }}</p>
+{% if r.method == "basic" %}<p class="notice"><strong>Basic matching, no AI.</strong> Requirements weren't checked, so read each posting first.</p>{% endif %}
+{% if r.blocked_help %}<pre class="notice bad">{{ r.blocked_help }}</pre>{% endif %}
+{% for p in r.problems %}<p class="notice">{{ p }}</p>{% endfor %}
+<div class="actions">
+  <a class="button plain" href="/want">Search again</a>
+  {% if r.jobs %}<a class="button plain" href="/results.csv">Download as CSV</a>{% endif %}
+  {% if r.jobs and engine and auto.on %}<form method="post" action="/auto"><button data-confirm="This sends up to {{ auto.limit }} applications today without showing you each one. Continue?">Apply automatically</button></form>{% endif %}
+</div>
+{% if goal == "apply" and r.jobs %}<p>Choose Apply on any job. You'll see every answer before it's sent.</p>{% endif %}
+{% if r.jobs %}
+<div class="scroll"><table>
+<thead><tr><th>Fit</th><th>Job</th><th>Pay</th><th>Deadline</th><th>Before you apply</th><th>Status</th></tr></thead>
+<tbody>
+{% for j in r.jobs %}
+<tr>
+  <td class="fit">{{ j.fit }}</td>
+  <td><a href="{{ j.url | weblink }}" target="_blank" rel="noopener noreferrer"><strong>{{ j.title }}</strong></a><br>{{ j.company or "Company not named" }}{% if j.location %}, {{ j.location }}{% endif %}{% if j.work_mode %} ({{ j.work_mode }}){% endif %}
+    <p>{{ j.reason }}</p>
+    {% if j.evidence or j.gaps or j.similar %}<details><summary>Why</summary>
+      {% if j.evidence %}<p>From your resume: {{ j.evidence | join("; ") }}</p>{% endif %}
+      {% if j.gaps %}<p>Missing: {{ j.gaps | join("; ") }}</p>{% endif %}
+      {% if j.similar %}<p>Similar ads from this company: {% for s in j.similar %}<a href="{{ s.url | weblink }}" target="_blank" rel="noopener noreferrer">{{ s.title }}</a>{{ ", " if not loop.last }}{% endfor %}</p>{% endif %}
+    </details>{% endif %}</td>
+  <td data-label="Pay">{{ j.pay }}</td>
+  <td class="nowrap" data-label="Deadline">{{ j.deadline or "Not listed" }}</td>
+  <td data-label="Before you apply">{% if j.warnings or j.checks %}<ul class="tight">{% for w in j.warnings %}<li class="warn">{{ w }}</li>{% endfor %}{% for c in j.checks %}<li>{{ c }}</li>{% endfor %}</ul>{% else %}Nothing found{% endif %}</td>
+  <td>{% if status[j.key] and status[j.key].status in blocking %}{{ status[j.key].status }}<br><a href="/apply/{{ j.key }}">Details</a>{% else %}{% if status[j.key] %}{{ status[j.key].status }}<br>{% endif %}<a class="button small" href="/apply/{{ j.key }}">Apply</a><br><span class="hint">{{ labels[how[j.key].type] }}</span>{% endif %}</td>
+</tr>
+{% endfor %}
+</tbody></table></div>
+{% endif %}
+{% if r.excluded %}
+<details><summary>{{ r.excluded | length }} postings left out, and why</summary>
+<ul class="tight">{% for x in r.excluded[:300] %}<li><a href="{{ x.url | weblink }}" target="_blank" rel="noopener noreferrer">{{ x.title }}</a>, {{ x.company or "company not named" }}: {{ x.reason }}</li>{% endfor %}</ul></details>
+{% endif %}
+{% endblock %}
